@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hey You ❤️</title>
-  <!-- Confetti Library -->
-  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net" defer></script>
   <style>
     * {
       box-sizing: border-box;
@@ -144,7 +143,7 @@
 
   <!-- Stage 2: If she says "I'm not good" -->
   <div class="card hidden" id="screenNotGood">
-    <img src="pic2.jpg" alt="Stage 2 Photo" class="stage-photo" />
+    <img src="pic2.jpg" alt="Stage 2 Photo" class="stage-photo" loading="lazy" />
     <h1>I'm sorry 🥺</h1>
     <p>
       I'm sorry about that baby.<br/>
@@ -155,7 +154,7 @@
 
   <!-- Stage 3: The Proposal -->
   <div class="card hidden" id="screenQuestion">
-    <img src="pic3.jpg" alt="Stage 3 Photo" class="stage-photo" />
+    <img src="pic3.jpg" alt="Stage 3 Photo" class="stage-photo" loading="lazy" />
     <p>
       So we have been together for sometime and I wanted to make you mine.
     </p>
@@ -168,7 +167,7 @@
 
   <!-- Stage 4: Celebration -->
   <div class="card hidden" id="screenYes">
-    <img src="pic4.jpg" alt="Stage 4 Photo" class="stage-photo" />
+    <img src="pic4.jpg" alt="Stage 4 Photo" class="stage-photo" loading="lazy" />
     <h1 class="goated-title">WE ARE NOW OFFICIALLY THE MOST GOATED PAIR😂😛.</h1>
     <p style="font-size: 0.98rem; margin-bottom: 0;">
       Screenshot this & send it to me right now!
@@ -210,11 +209,13 @@
       noBtn.classList.add('hidden');
       showScreen('screenYes');
 
-      confetti({
-        particleCount: 150,
-        spread: 85,
-        origin: { y: 0.6 }
-      });
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 150,
+          spread: 85,
+          origin: { y: 0.6 }
+        });
+      }
     });
   </script>
 </body>
